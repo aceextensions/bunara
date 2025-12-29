@@ -1,0 +1,25 @@
+{
+  "name": "bunara",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "app",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun --watch app/src/index.ts",
+    "dev:app": "bun --watch app/src/index.ts",
+    "build": "bun run build:packages",
+    "build:packages": "bun run --filter './packages/*' build",
+    "test": "bun test",
+    "lint": "bun run --filter './packages/*' lint"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "hono": "^4.11.1"
+  }
+}

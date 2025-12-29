@@ -1,0 +1,54 @@
+// This is an example Prisma schema file
+// Users should customize this for their own entities
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Example models - these should be generated from entity decorators
+// For now, this is a placeholder schema
+
+model Book {
+  id          String   @id @default(uuid())
+  title       String
+  isbn        String?
+  price       Float?
+  description String?  @db.Text
+  authorId    String
+  author      Author   @relation(fields: [authorId], references: [id])
+  categories  Category[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("books")
+}
+
+model Author {
+  id        String   @id @default(uuid())
+  name      String
+  bio       String?  @db.Text
+  email     String?
+  books     Book[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("authors")
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String
+  description String?  @db.Text
+  slug        String?
+  books       Book[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("categories")
+}
+

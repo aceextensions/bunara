@@ -1,0 +1,16 @@
+# Dockerfile for PostgreSQL (if you want to customize the image)
+# Usually docker compose.yml with official postgres image is sufficient
+
+FROM postgres:16-alpine
+
+# Set timezone
+ENV TZ=UTC
+
+# Copy initialization scripts (optional)
+# COPY ./docker/postgres/init.sql /docker-entrypoint-initdb.d/
+
+# Add custom configuration (optional)
+# COPY ./docker/postgres/postgresql.conf /etc/postgresql/postgresql.conf
+
+EXPOSE 5432
+

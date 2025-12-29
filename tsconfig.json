@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": ["ESNext"],
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "paths": {
+      "@bunara/core": ["./packages/core/src"],
+      "@bunara/validation": ["./packages/validation/src"],
+      "@bunara/auth": ["./packages/auth/src"],
+      "@bunara/database": ["./packages/database/src"],
+      "@bunara/metadata": ["./packages/metadata/src"],
+      "@bunara/routing": ["./packages/routing/src"],
+      "@bunara/serialization": ["./packages/serialization/src"],
+      "@bunara/graphql": ["./packages/graphql/src"],
+      "@bunara/cache": ["./packages/cache/src"],
+      "@bunara/docs": ["./packages/docs/src"],
+      "@bunara/middleware": ["./packages/middleware/src"],
+      "@bunara/admin-ui": ["./packages/admin-ui/src"]
+    }
+  },
+  "include": ["packages/**/*", "app/**/*", "apps/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+

@@ -1,0 +1,26 @@
+{
+  "name": "@bunara/core",
+  "version": "0.1.0",
+  "description": "Bunara core foundation package with DI container, events, and Hono integration",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./di": "./src/di/index.ts",
+    "./events": "./src/events/index.ts",
+    "./types": "./src/types/index.ts",
+    "./hono": "./src/hono/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "dependencies": {
+    "hono": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.3.3"
+  }
+}
+

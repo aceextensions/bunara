@@ -1,0 +1,2 @@
+export { HalSerializer } from './serializer';
+

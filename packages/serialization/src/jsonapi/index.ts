@@ -1,0 +1,2 @@
+export { JsonApiSerializer } from './serializer';
+
